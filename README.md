@@ -1,8 +1,4 @@
-# CPSC 304 GROUP 10
-
-Household Food Manager
-
-REPOSITORY https://github.students.cs.ubc.ca/CPSC304-2026W-T1/team_10 Application revision verified: 2735676
+# Household Food Manager
 
 RUNTIME AND STARTUP The application uses the course Node.js/Express starter and the department Oracle database. Run it from the repository root on an undergraduate server such as pender:
 
