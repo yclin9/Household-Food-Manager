@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This meta tag ensures that the website renders correctly across different device sizes, enhancing mobile responsiveness. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Link to the external CSS stylesheet. Uncomment if you wish to customize or add styling. -->
+    <link rel="stylesheet" href="styles.css">  
+
+    <title>Database Application</title>
+</head>
+<!-- NEW CODE -->
+<body>
+    <header>
+        <h1>Household Food Manager</h1>
+        <img id="loadingGif" src="loading_100px.gif" alt="Loading..."/>
+        <span id="dbStatus"></span>
+        <label>
+            Household:
+            <select id="householdSelect" disabled>
+                <option value="">Loading households...</option>
+            </select>
+        </label>
+        
+    </header>
+    <div id="notification"></div>
+    <details class="section-card">
+        <summary>
+            <h2>My Pantry</h2>
+            <p>Manage ingredients and stock</p>
+        </summary>
+        <div id="pantryContent">
+            <button id="viewStockItems" type="button">View Stock</button>
+            <button id="showAddStock" type="button">+ Add Item</button>
+            <!--Q1 INSERT-->
+            <form id="addStockForm" hidden>
+                <h3>Add Stock Item</h3>
+                <label for="addBatchNum">Batch Number</label>
+                <input id="addBatchNum" type="number" min="1" step="1" required>
+
+                <label for="addIngredientName">Ingredient</label>
+                <select id="addIngredientName" required>
+                    <option value="">Select an ingredient</option>
+                </select>
+
+                <label for="addQuantity">Quantity</label>
+                <input id="addQuantity" type="number" min="0.01" max="99999999.99" step="0.01" required>
+
+                <label for="addExpDate">Expiration Date</label>
+                <input id="addExpDate" type="date" required>
+
+                <label for="addStorageLocation">Storage Location</label>
+                <select id="addStorageLocation" required>
+                    <option value="">Select a storage location</option>
+                </select>
+
+                <button id="submitAddStock" type="submit">Add Stock Item</button>
+                <button id="cancelAddStock" type="button">Cancel</button>
+            </form>
+            <!-- Q2 UPDATE -->
+            <form id="editStockForm" class="stock-form" hidden>
+                <h3>Edit Stock Item</h3>
+
+                <label>Ingredient</label>
+                <select id="editIngredientName" required></select>
+
+                <label>Quantity</label>
+                <input id="editQuantity" type="number" min="0" step="0.01" required>
+
+                <label>Expiration Date</label>
+                <input id="editExpDate" type="date" required>
+
+                <label>Storage Location</label>
+                <select id="editStorageLocation" required></select>
+
+                <button id="submitEditStock" type="submit">Save Changes</button>
+                <button id="cancelEditStock" type="button">Cancel</button>
+            </form>
+            <div id="stockItemsResult"></div>
+            <!-- Q4 SELECTION -->
+            <button id="showSearchStock" type="button">Search Stock</button>
+
+            <form id="searchStockForm" class="stock-form" hidden>
+                <h3>Search Stock Items</h3>
+                <p>Search stock across all households.</p>
+
+                <div id="searchConditions"></div>
+
+                <button id="addCondition" type="button">+ Add Condition</button>
+                <button type="submit">Search</button>
+                <button id="cancelSearchStock" type="button">Cancel</button>
+            </form>
+
+            <div id="searchStockResult"></div>
+        </div>
+    </details>
+    <details class="section-card">
+        <summary>
+            <h2>Shopping Lists</h2>
+            <p>Manage your grocery lists</p>
+        </summary>
+        <div id="shoppingListsContent">
+            <!-- Q3 DELETE -->
+            <button id="viewShoppingLists" type="button">View Shopping Lists</button>
+            <div id="shoppingListsResult"></div>
+        </div>
+    </details>
+    <details class="section-card">
+        <summary>
+            <h2>Recipes</h2>
+            <p>Explore recipes and available ingredients</p>
+        </summary>
+        <div id="recipesContent">
+            <div>
+                View Recipe Ingredients
+                <select id="recipeSelect" disabled>
+                    <option value="">Loading recipes...</option>
+                </select>
+                <button id="viewRecipeIngredients">View</button>
+                <div id="recipeIngredientsResult"></div>
+            </div>
+            <div>
+                What Can I Cook?
+                <button id="viewAvailableRecipes">View</button>
+                <div id="availableRecipesResult"></div>
+            </div>
+        </div>
+    </details>
+    <details class="section-card">
+        <summary>
+            <h2>Household Insights</h2>
+            <p>View food and meal planning statistics</p>
+        </summary>
+        <div id="insightsContent">
+            <div>
+                Stock Summary
+                <button id="viewStockSummary">View</button>
+                <div id="stockSummaryResult"></div>
+            </div>
+            <div>
+                Frequently Purchased Ingredients
+                <button id="viewFrequentPurchases">View</button>
+                <div id="frequentPurchasesResult"></div>
+            </div>
+            <div>
+                Most Planned Recipes
+                <button id="viewPopularRecipes">View</button>
+                <div id="popularRecipesResult"></div>
+            </div>
+        </div>
+    </details>
+    <!-- Q5 PROJECTION -->
+    <details class="section-card">
+        <summary>
+            <h2>Custom Data View</h2>
+            <p>Choose a table and the columns you want to view</p>
+        </summary>
+
+        <div id="projectionContent">
+            <button id="loadProjectionTables" type="button">
+                Load Tables
+            </button>
+
+            <form id="projectionForm" hidden>
+                <label for="projectionTable">Table</label>
+                <select id="projectionTable" required></select>
+
+                <p>Select Columns:</p>
+                <div id="projectionColumns"></div>
+
+                <button type="submit">View</button>
+            </form>
+
+            <div id="projectionResult"></div>
+        </div>
+    </details>
+    <script src="scripts.js"></script>
+</body>
+</html>
